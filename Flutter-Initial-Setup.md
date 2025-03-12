@@ -59,11 +59,11 @@
 
 * If you encounter an error related to the **NDK source.properties file**, follow these steps:
 
-### Check Installed NDK Versions
+1. **Check Installed NDK Versions**
    ```sh
    ls -la ~/Library/Android/sdk/ndk/
 
-### Reinstall the Correct NDK Version
+2. **Reinstall the Correct NDK Version**
    ```sh
    sdkmanager --install "ndk;27.0.12077973"
 
