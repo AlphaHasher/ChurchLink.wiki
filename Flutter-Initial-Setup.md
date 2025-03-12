@@ -65,10 +65,12 @@ Before installing Flutter, ensure you have the following:
 ## 📲 3. Setting Up Emulators
 Before installing Flutter, ensure you have the following:
 
-**Android Emulator**
-	1.	Install **Android Studio**
-	2.	Open **AVD Manager** → Create an emulator
-	3.	Run the emulator:
+### **Android Emulator**
+1. Install **Android Studio**
+2. Open **AVD Manager** → Create an emulator
+3. Run the emulator:
 
    ```sh
 flutter emulators --launch <emulator_id> 
+
+### 
