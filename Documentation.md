@@ -3,7 +3,7 @@
 ### Mobile
 - Flutter
 
-### Web
+### [Web Server](https://github.com/AlphaHasher/ChurchLink/wiki/Web%E2%80%90Server)
 - React
 - [Vite](https://vite.dev/) ~ Typescript (SWC)
 
