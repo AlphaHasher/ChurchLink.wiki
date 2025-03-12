@@ -41,21 +41,21 @@
    flutter run
 
 ## ✅ 5. Additional Commands
-### To Check for Issues:
+* To Check for Issues:
    ```sh
    flutter doctor
 
-### To Clear Cache:
+* To Clear Cache:
    ```sh
    flutter clean
 
-### To Upgrade Flutter:
+* To Upgrade Flutter:
    ```sh
    flutter upgrade
 
 ## 📜 Need Help?
 
-For more details, check out:
-	•	[Flutter Documentation](https://flutter.dev/docs)
-	•	[Dart Language Guide](https://dart.dev/guides)
-	•	[GitHub Docs](https://docs.github.com/en)
+* For more details, check out:
+• [Flutter Documentation](https://flutter.dev/docs)
+• [Dart Language Guide](https://dart.dev/guides)
+• [GitHub Docs](https://docs.github.com/en)
