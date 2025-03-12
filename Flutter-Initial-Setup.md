@@ -72,27 +72,3 @@ Before installing Flutter, ensure you have the following:
 
    ```sh
 flutter emulators --launch <emulator_id> 
-
-
-**iOS Simulator (Mac Only)**
-	1.	Open Xcode → **Preferences** → **Platforms** → Ensure iOS is installed
-	2.	Start Simulator:
-   ```sh
-   open -a Simulator
-	3.	Run the app on iOS:
-   ```sh
-   flutter run
-
----
-
-## 🏗 4. Creating a Flutter Project
-
-**Create a New Flutter Project**
-
-   ```sh
-flutter create my_flutter_app
-cd my_flutter_app
-flutter run
-
-Using Firebase in Flutter
-	1.	Install Firebase CLI:
