@@ -55,7 +55,7 @@
 
 ***
 
-## 5. Fix Android NDK Issue (If Required)
+##5. Fix Android NDK Issue (If Required)
 
 * If you encounter an error related to the **NDK source.properties file**, follow these steps:
 
