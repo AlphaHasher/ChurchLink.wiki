@@ -73,7 +73,7 @@ Before installing Flutter, ensure you have the following:
    ```sh
    flutter emulators --launch <emulator_id> 
 
-###iOS Simulator (Mac Only)
+### iOS Simulator (Mac Only)
 	1.	Open Xcode → **Preferences** → **Platforms** → Ensure iOS is installed
 	2.	Start Simulator:
    ```sh
