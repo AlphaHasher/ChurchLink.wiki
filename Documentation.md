@@ -7,6 +7,7 @@
 - React
 - [Vite](https://vite.dev/) ~ Typescript (SWC)
 
+
 ## Backend
 
 - Packager Manager: [uv](https://github.com/astral-sh/uv)
