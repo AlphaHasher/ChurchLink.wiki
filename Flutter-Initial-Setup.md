@@ -40,7 +40,7 @@
 
 ***
 
-## 🔧 3. Update Android Settings (If Required)
+## 🔧 4. Update Android Settings (If Required)
 
 ### Increase minSdkVersion to 23
 * Modify _android/app/build.gradle_ and update the _defaultConfig_:
@@ -55,7 +55,7 @@
 
 ***
 
-##5. Fix Android NDK Issue (If Required)
+## 🔧 5. Fix Android NDK Issue (If Required)
 
 * If you encounter an error related to the **NDK source.properties file**, follow these steps:
 
