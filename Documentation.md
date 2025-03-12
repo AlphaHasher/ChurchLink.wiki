@@ -1,7 +1,7 @@
 
 ## Frontend
 ### Mobile
-- Flutter
+- Flutter ([Flutter Initial Setup](https://github.com/AlphaHasher/ChurchLink/wiki/Flutter-Initial-Setup))
 
 ### [Website](https://github.com/AlphaHasher/ChurchLink/wiki/Front-End-Compile)
 - React
