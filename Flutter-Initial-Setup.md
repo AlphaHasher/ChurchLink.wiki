@@ -69,11 +69,12 @@ Before installing Flutter, ensure you have the following:
 	1.	Install **Android Studio**
 	2.	Open **AVD Manager** → Create an emulator
 	3.	Run the emulator:
+
    ```sh
    flutter emulators --launch <emulator_id>
 
 
-**iOS Simulator (Mac Only)**
+### **iOS Simulator (Mac Only)**
 	1.	Open Xcode → **Preferences** → **Platforms** → Ensure iOS is installed
 	2.	Start Simulator:
    ```sh
