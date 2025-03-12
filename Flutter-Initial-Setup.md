@@ -27,11 +27,11 @@
    npm install -g firebase-tools
 
 * Log in to Firebase:
-```sh
+   ```sh
    firebase login
 
 * Initialize Firebase:
-```sh
+   ```sh
    firebase init
 
 ## 🏗 4. Running the App
