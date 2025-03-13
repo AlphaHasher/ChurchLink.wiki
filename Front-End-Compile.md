@@ -4,7 +4,7 @@ A Vite + React application built with TypeScript and Tailwind CSS.
 
 ## Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js
 - npm (Node Package Manager)
 
 ## Installation
