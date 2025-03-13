@@ -1,4 +1,4 @@
-md# ChurchLink
+# ChurchLink
 
 A Vite + React application built with TypeScript and Tailwind CSS.
 
