@@ -1,106 +1,92 @@
-# 🚀 Setting Up Flutter Project (For New Users)
+## Getting Started
 
-## 📥 1. Cloning the Repository
- * To get started, clone the repository using **Git**:
+This repository contains the SSBC Mobile App. Follow the steps below to set up the project on your local machine.
 
-   ```sh
-   git clone https://github.com/your-username/your-repo.git
-
- * Replace your-username and your-repo with your actual GitHub username and repository name.
-
- * Navigate into the project directory:
-   ```sh
-   cd your-repo
+### **1. Clone the Repository**
 
 
-***
+### **2. Install Dependencies**
+```sh
+flutter pub get
+```
 
-## 🛠 2. Install Dependencies
-* Before running the app, install the necessary Flutter dependencies:
-   ```sh
-   flutter pub get
+### **3. Setup Firebase**
+Ensure that your Firebase configuration files (`google-services.json` for Android, `GoogleService-Info.plist` for iOS) are placed in the appropriate directories.
 
-***
-
-## 🔧 3. Setting Up Firebase (If Required)
-
-* If the project uses Firebase, ensure you have Firebase CLI installed:
-   ```sh
-   npm install -g firebase-tools
-
-* Log in to Firebase:
-   ```sh
-   firebase login
-
-* Initialize Firebase:
-   ```sh
-   firebase init
-
- Ensure that your Firebase configuration files (google-services.json for Android, GoogleService-Info.plist for iOS) are placed in the appropriate directories.
-
-***
-
-## 🔧 4. Update Android Settings (If Required)
-
-### Increase minSdkVersion to 23
-* Modify _android/app/build.gradle_ and update the _defaultConfig_:
-
-   ```sh
-   android {
+### **4. Update Android Settings**
+#### **Increase minSdkVersion to 23**
+Modify `android/app/build.gradle` and update the `defaultConfig`:
+```gradle
+android {
     defaultConfig {
         minSdkVersion 23
         targetSdkVersion 34
     }
-   }
+}
+```
 
-***
+### **5. Fix Android NDK Issue**
+If you encounter an error related to the **NDK source.properties file**, follow these steps:
+#### **Check Installed NDK Versions**
+```sh
+ls -la ~/Library/Android/sdk/ndk/
+```
+#### **Reinstall the Correct NDK Version**
+```sh
+sdkmanager --install "ndk;27.0.12077973"
+```
+If `sdkmanager` is not found, install Android Command Line Tools:
+```sh
+brew install --cask android-commandlinetools
+```
+Then run:
+```sh
+sdkmanager --install "ndk;27.0.12077973"
+```
 
-## 🔧 5. Fix Android NDK Issue (If Required)
+### **6. Run the App**
+```sh
+flutter run
+```
 
-* If you encounter an error related to the **NDK source.properties file**, follow these steps:
+### **7. Additional Commands**
+#### **Clean Project**
+```sh
+flutter clean
+flutter pub get
+```
+#### **Check Installed Flutter Version**
+```sh
+flutter doctor
+```
 
-1. **Check Installed NDK Versions**
-   ```sh
-   ls -la ~/Library/Android/sdk/ndk/
+### **8. Troubleshooting**
+If you face issues, try running with additional logs:
+```sh
+flutter run --verbose
+```
 
-2. **Reinstall the Correct NDK Version**
-   ```sh
-   sdkmanager --install "ndk;27.0.12077973"
+For more details, check the Flutter documentation: [Flutter Docs](https://flutter.dev/docs).
 
-* If _sdkmanager_ is not found, install Android Command Line Tools:
-   ```sh
-   brew install --cask android-commandlinetools
+### **9. Release Keystore Setup**
+Before building a release version, you need to set up your keystore:
 
-* Then run:
-   ```sh
-   sdkmanager --install "ndk;27.0.12077973"
+1. Generate the keystore file by running this command in the `/android/app` directory:
+```sh
+keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias RandomTestingKey -storepass potato -keypass potato
+```
 
-***
+2. Place the generated `release-key.jks` file in the `/android/app` directory.
 
-## 🏗 6. Running the App
+3. Ensure your `android/keystore.properties` file contains the following:
+```properties
+storeFile=release-key.jks
+storePassword=potato
+keyAlias=RandomTestingKey
+keyPassword=potato
+```
 
-* To run the app on a connected device or emulator:
-   ```sh
-   flutter run
+**Note:** In a production environment, use secure passwords and never commit the actual keystore or its credentials to version control.
 
-***
 
-## ✅ 7. Additional Commands
-* To Check for Issues:
-   ```sh
-   flutter doctor
 
-* To Clear Cache:
-   ```sh
-   flutter clean
-
-* To Upgrade Flutter:
-   ```sh
-   flutter upgrade
-
-## 📜 Need Help?
-
-* For more details, check out:
-• [Flutter Documentation](https://flutter.dev/docs)
-• [Dart Language Guide](https://dart.dev/guides)
-• [GitHub Docs](https://docs.github.com/en)
