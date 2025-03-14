@@ -68,25 +68,24 @@ flutter run --verbose
 
 For more details, check the Flutter documentation: [Flutter Docs](https://flutter.dev/docs).
 
-### **9. Release Keystore Setup**
-Before building a release version, you need to set up your keystore:
+**9. 🔑 Firebase Authentication Setup: SHA Keys**
 
-1. Generate the keystore file by running this command in the `/android/app` directory:
-```sh
-keytool -genkey -v -keystore release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias RandomTestingKey -storepass potato -keypass potato
-```
+To enable Firebase Authentication (Google Sign-In, email, etc.), you need SHA keys.
 
-2. Place the generated `release-key.jks` file in the `/android/app` directory.
+**⬇️ Get Development SHA Keys:**
 
-3. Ensure your `android/keystore.properties` file contains the following:
-```properties
-storeFile=release-key.jks
-storePassword=potato
-keyAlias=RandomTestingKey
-keyPassword=potato
-```
+1.  Run `./gradlew signingReport` (macOS/Linux) or `.\gradlew signingReport` (Windows) in your project root. 💻
+2.  Find the "debug" variant. Copy the SHA1 and SHA256 fingerprints. 🔎
 
-**Note:** In a production environment, use secure passwords and never commit the actual keystore or its credentials to version control.
+**➕ Add SHA Keys to Firebase:**
+
+1.  Go to Firebase Console > Project Settings > Your Apps > Select your Android app. 🌐
+2.  Click "Add fingerprint" and paste the SHA1 (and SHA256) key(s). Save. ✅
+
+**⚠️ Important:**
+
+*   These are *debug* SHA keys. Release keys are different and needed for production. 🚀
+*   Never commit keystore files to version control. 🔒
 
 
 
