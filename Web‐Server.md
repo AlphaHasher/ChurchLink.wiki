@@ -326,3 +326,13 @@ Remember to:
 2. Handle token expiration and refresh
 3. Include the token in all API requests
 4. Handle authentication errors (401, 403)
+
+### Suggested Means of testing features that require public domains locally
+
+Some services such as pubsub notification webhooks require a public facing domain, meaning they need to be able to send you POST and GET requests, and if you are just testing, then localhost naturally won't work. One such method of utilizing this method that works on windows is [ngrok](https://ngrok.com/).
+
+Simply download the program, and you can put the ngrok.exe in the backend folder if you so choose. (ngrok.exe is in a .gitignore within that folder, so it won't be consequential to commits)
+
+Once you complete [A simple setup and authorization linking process](https://www.sitepoint.com/use-ngrok-test-local-site/)
+
+You will be able to easily just run the command "ngrok http 8000" to get you a public facing domain that will re-direct to your local machine. This method is easy, but something that must be taken into consideration is that each time you run ngrok, the domain will be slightly different. Meaning you will need to update the .env that tracks this domain each time you run this method.
