@@ -327,7 +327,7 @@ Remember to:
 3. Include the token in all API requests
 4. Handle authentication errors (401, 403)
 
-### Suggested Means of testing features that require public domains locally
+## 🖥️ Suggested Means of testing features that require public domains locally
 
 Some services such as pubsub notification webhooks require a public facing domain, meaning they need to be able to send you POST and GET requests, and if you are just testing, then localhost naturally won't work. One such method of utilizing this method that works on windows is [ngrok](https://ngrok.com/).
 
