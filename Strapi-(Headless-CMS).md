@@ -1,5 +1,3 @@
-# Strapi
-
 This project is uses strapi CMS to manage all the pages and media contents
 
 ---
