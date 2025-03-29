@@ -1,8 +1,9 @@
-### **1. Install [OS specific MongoDB service](https://www.mongodb.com/docs/manual/administration/install-community/)**
+### **Install [OS specific MongoDB](https://www.mongodb.com/docs/manual/administration/install-community/)**
+_Although part of the main installation guide, it is important to_:
 
-### **2. Install [MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/)**
+- **Install [MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/)**
 
-### **3. Install [MongoDB Compass](https://www.mongodb.com/docs/compass/current/)**
+- **Install [MongoDB Compass](https://www.mongodb.com/docs/compass/current/)**
 
 ### **IMPORTANT**
 - Currently all database testing is done locally due to the lack of a VPS
