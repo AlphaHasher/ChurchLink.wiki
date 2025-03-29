@@ -20,5 +20,7 @@
 ### [Strapi](https://github.com/AlphaHasher/ChurchLink/wiki/Strapi-(Headless-CMS))
 
 ## Database
-- [Install OS specific MongoDB service](https://www.mongodb.com/docs/manual/administration/install-community/)
-- Access local or cloud databases with [MongoDB Compass](https://www.mongodb.com/docs/compass/current/) or [MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/)
+### [MongoDB]()
+
+- [MongoDB](https://www.mongodb.com/) DBMS
+- Accesed via [MongoDB Compass](https://www.mongodb.com/docs/compass/current/) or [MongoDB Shell](https://www.mongodb.com/docs/mongodb-shell/)
