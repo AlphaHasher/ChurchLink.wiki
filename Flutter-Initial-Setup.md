@@ -11,7 +11,12 @@ flutter pub get
 ```
 
 ### **3. Setup Firebase**
-Ensure that your Firebase configuration files (`google-services.json` for Android, `GoogleService-Info.plist` for iOS) are placed in the appropriate directories.
+Make sure to add your Firebase config files in the appropriate locations for each platform:
+
+- Android: Place `google-services.json` in the following directory:
+`/frontend/app/android/app/`
+
+- iOS: `GoogleService-Info.plist` goes somewhere as well, I've haven't got a clue, I don't use apple.
 
 ### **4. Update Android Settings**
 #### **Increase minSdkVersion to 23**
