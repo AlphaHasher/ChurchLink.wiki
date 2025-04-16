@@ -26,12 +26,12 @@
 * Supports these section modules: Hero Section (with background image + dual button), Service Times, Contact Info (optional items + icons), Map Embed, Menu/Grid layout with links
 
 # ✨ Editing Mode
-* EditPage allows section manipulation: 
-> Add new section with default content
-> Inline content editing
-> Toggle Preview/Edit per section
-> Reorder via @dnd-kit
-> Delete section with confirmation
+## EditPage allows section manipulation: 
+* Add new section with default content
+* Inline content editing
+* Toggle Preview/Edit per section
+* Reorder via @dnd-kit
+* Delete section with confirmation
 
 * Changes are saved to MongoDB
 
@@ -61,10 +61,10 @@ uvicorn main:app --reload --port 8000
 ```
 
 * Make sure .env has your GOOGLE_MAP_API_KEY if using MapSection.
-* For API Setup: Enable Maps Embed API:
-> Go to Google Console
-> Navigate to APIs & Services → Library
-> Search for Maps Embed API
-> Click it, then click Enable
+## For API Setup: Enable Maps Embed API:
+*  Go to Google Console
+*  Navigate to APIs & Services → Library
+*  Search for Maps Embed API
+*  Click it, then click Enable
 
 
