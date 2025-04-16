@@ -53,3 +53,18 @@ mongorestore --uri="mongodb://localhost:27017" --db=SSBC_DB ./backup/SSBC_DB/pag
 
 Make sure [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools) are installed.
 
+# 🧪 Local Setup
+```
+npm install
+npm run dev
+uvicorn main:app --reload --port 8000
+```
+
+* Make sure .env has your GOOGLE_MAP_API_KEY if using MapSection.
+* For API Setup: Enable Maps Embed API:
+> Go to Google Console
+> Navigate to APIs & Services → Library
+> Search for Maps Embed API
+> Click it, then click Enable
+
+
