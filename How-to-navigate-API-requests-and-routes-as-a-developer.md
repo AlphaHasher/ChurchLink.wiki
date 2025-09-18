@@ -70,11 +70,31 @@ We discussed this earlier, but just as a reminder, all you need to do is
 
 <img width="699" height="206" alt="image" src="https://github.com/user-attachments/assets/9ccfa9ca-f5b0-474e-8650-a804d552114a" />
 
-### Step 3.5 Check the docs to make sure your routes are available
+### Step 4 Using the Request State Variables
+
+In general, we should never be taking "user id" as a parameter. It, alongside other things are acquired for you in the special protection wrappers. to access them, simply add a "request" as a parameter in your route function.
+
+<img width="922" height="161" alt="image" src="https://github.com/user-attachments/assets/21b01727-6a28-46d1-9db1-0ad6371a4e68" />
+
+If you are on a protected router, you have access to various state variables which you can access via
+
+x = request.state.var_name
+
+Across Private, Mod, and Perm protected router you will have access to
+
+- uid: Gives you access to uid as a string of the requester
+- user: Gives you access to the mongo user of the requester
+
+For Mod protected and Perm protected ONLY (Meaning private router doesn't have access to this) you will have access to
+
+- roles: A direct list of role ids that the user has
+- perms: A dictionary item with all of their inferred permissions given to them by their roles. E.g. {'event_editing':True...}
+
+### Step 4.5 Check the docs to make sure your routes are available
 
 This is optional, but as a reminder during dev you can go to localhost:8000/docs to view the routes available to the app and what kind of request you must make at any given time.
 
-### Step 4A - Web (READ THIS IF YOU ARE ON MOBILE.)
+### Step 5A - Web (READ THIS IF YOU ARE ON MOBILE.)
 
 Making the API call. It's highly recommended to make your API calls in a Helper file rather than directly in your code.
 
@@ -90,7 +110,7 @@ If you need to include a payload, you can very simply pass it as the second argu
 
 You need to begin your call with "/v1" in your route, you do not need the "/api" bit, that is done for you.
 
-### Step 4B - Mobile
+### Step 5B - Mobile
 
 This is extremely similar to web, so take the advice for it for the most part.
 
