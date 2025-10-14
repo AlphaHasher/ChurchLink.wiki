@@ -1,9 +1,6 @@
-## Getting Started
-
-This repository contains the SSBC Mobile App. Follow the steps below to set up the project on your local machine.
+## Getting Started with Flutter
 
 ### **1. Clone the Repository**
-
 
 ### **2. Install Dependencies**
 ```sh
@@ -11,12 +8,7 @@ flutter pub get
 ```
 
 ### **3. Setup Firebase**
-Make sure to add your Firebase config files in the appropriate locations for each platform:
-
-- Android: Place `google-services.json` in the following directory:
-`/frontend/app/android/app/`
-
-- iOS: `GoogleService-Info.plist` goes somewhere as well, I've haven't got a clue, I don't use apple.
+Ensure that your Firebase configuration files (`google-services.json` for Android, `GoogleService-Info.plist` for iOS) are placed in the appropriate directories.
 
 ### **4. Update Android Settings**
 #### **Increase minSdkVersion to 23**
@@ -65,7 +57,51 @@ flutter pub get
 flutter doctor
 ```
 
-### **8. Troubleshooting**
+### **8. Firebase SHA Keys Setup**
+To enable Firebase Authentication and other Firebase features, you need to add your app's SHA-1 and SHA-256 fingerprints to the Firebase Console.
+YOU NEED ADD THE DEBUG KEY TO CONSOLE NOT BUILD
+
+#### **For Debug Key**
+```sh
+cd android
+./gradlew signingReport
+```
+Look for the "debug" configuration in the output. You'll see both SHA-1 and SHA-256 keys.
+
+
+#### **Adding Keys to Firebase Console**
+1. Go to the [Link to Project](https://console.firebase.google.com/project/ssbc-9ef2d/settings/general/web:NDkxODllZGItM2ZhMC00YTE2LWIwOTQtNGJiZTM0MzNjMzk2)
+3. Go to Project Settings
+4. In the "Your apps" section, select your Android app
+5. Click "Add fingerprint"
+6. Add both SHA-1 and SHA-256 keys for both debug and release configurations
+
+#### **Configure Keystore Properties**
+Create or edit `android/keystore.properties` to match your keystore settings:
+```properties
+storeFile=release-key.jks
+storePassword=your_store_password
+keyAlias=your_key_alias
+keyPassword=your_key_password
+```
+Make sure these values match your actual keystore configuration.
+
+#### **Generating Release Key**
+
+In order to generate a release-key.jks file run this command in the terminal:
+
+```sh
+keytool -genkey -v -keystore android/app/release-key.jks -alias RandomTestingKey -keyalg RSA -keysize 2048 -validity 10000
+```
+When prompted, enter the keystore password and other details from your keystore.properties file.
+
+In order to get the SHA keys, use this command
+```sh
+keytool -list -v -keystore app/release-key.jks -alias RandomTestingKey
+```
+Don't forget to add them to the Firebase Console (same place as the debug key - instructions above)
+
+### **9. Troubleshooting**
 If you face issues, try running with additional logs:
 ```sh
 flutter run --verbose
@@ -73,24 +109,32 @@ flutter run --verbose
 
 For more details, check the Flutter documentation: [Flutter Docs](https://flutter.dev/docs).
 
-**9. 🔑 Firebase Authentication Setup: SHA Keys**
+### 10. Avatar API https://api.cloudinary.com
+1/ create account, setup upload present in setting
+2/ duplicate .envexample rename it to .env
+3/ Fill in info API, Upload Present, cloud name
 
-To enable Firebase Authentication (Google Sign-In, email, etc.), you need SHA keys.
+### 11. Integrated Testing (Patrol + Flutter Integration Tests)
+This project includes a fully integrated UI testing setup using
+Patrol and Flutter’s built-in integration_test framework.
+Patrol allows Flutter UI tests to interact with both Flutter widgets
+and native Android/iOS elements (e.g. permission dialogs, notifications, WebViews).
 
-**⬇️ Get Development SHA Keys:**
+*** Note ***
+IOS patrol testing is currently unimplemented due to not having a proper testing
+environment to implement on available. Android emulator only.
 
-1.  Run `./gradlew signingReport` (macOS/Linux) or `.\gradlew signingReport` (Windows) in your project root. 💻
-2.  Find the "debug" variant. Copy the SHA1 and SHA256 fingerprints. 🔎
+#### Install Patrol CLI
+`code dart pub global activate patrol_cli code`
 
-**➕ Add SHA Keys to Firebase:**
+#### Ensure Patrol is correctly working
+`patrol doctor`
 
-1.  Go to Firebase Console > Project Settings > Your Apps > Select your Android app. 🌐
-2.  Click "Add fingerprint" and paste the SHA1 (and SHA256) key(s). Save. ✅
+#### Example / Template Test
+Included in integration_test is example_test.dart, this is a basic test that will
+always pass. Can be used as a template for other tests
 
-**⚠️ Important:**
-
-*   These are *debug* SHA keys. Release keys are different and needed for production. 🚀
-*   Never commit keystore files to version control. 🔒
-
-
-
+#### How to run a Patrol Test
+`patrol test --target integration_test --dart-define=TEST_MODE=true`
+This command assumes you are running it from frontend/app, the last flag
+of the command is necessary for it to run correctly, do not omit it.
