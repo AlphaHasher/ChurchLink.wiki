@@ -17,8 +17,6 @@
 - Fastapi (scalar)
 - [Uvicorn](https://www.uvicorn.org/)
 
-### [Strapi](https://github.com/AlphaHasher/ChurchLink/wiki/Strapi-(Headless-CMS))
-
 ## Database
 ### [MongoDB](https://github.com/AlphaHasher/ChurchLink/wiki/MongoDB)
 - [MongoDB](https://www.mongodb.com/) DBMS
